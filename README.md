@@ -1,191 +1,145 @@
-📦 Delivery Loss & Risk Intelligence System
-🧠 Overview
+# Delivery Loss & Risk Intelligence (AI-Driven)
 
-This project implements an end-to-end operational intelligence system designed to detect, quantify, and prioritize revenue and operational losses in a food delivery marketplace (e.g., Talabat, Careem, Uber Eats).
+An end-to-end **AI system for detecting delivery anomalies, estimating operational risk, and identifying potential financial loss** in logistics and delivery-based businesses.
 
-Instead of focusing solely on predictive modeling, the system combines:
+This project combines **machine learning, rule-based reasoning, and business analytics** to transform raw delivery data into actionable risk intelligence.
 
-Business rules
+---
 
-Unsupervised machine learning
+## 🚀 Why This Project Matters
 
-Financial impact estimation
+Delivery operations suffer from:
+- Late deliveries
+- Abnormal delivery patterns
+- High-risk orders
+- Hidden financial leakage
 
-to support real operational decision-making.
+Most systems react *after* losses occur.  
+This project focuses on **early detection and proactive risk scoring**.
 
-🎯 Problem Statement
+---
 
-Food delivery platforms suffer from silent losses caused by:
+## 🧠 System Overview
 
-Excessive discounts and promotion leakage
+The system works in three layers:
 
-Late deliveries leading to refunds or credits
+### 1️⃣ Data Intelligence
+- Raw delivery orders are ingested and cleaned
+- Feature engineering captures behavioral and temporal patterns
 
-High merchant cancellation rates
+### 2️⃣ AI & Risk Modeling
+- **Isolation Forest** detects anomalous delivery behavior
+- Rule-based logic evaluates business risk conditions
+- A unified **risk score** is generated per order
 
-Abnormal operational patterns not captured by rules
+### 3️⃣ Decision Support
+- Processed outputs are stored as structured datasets
+- A lightweight dashboard visualizes alerts and risk insights
 
-These losses are often:
+---
 
-Distributed across thousands of orders
+## 📊 Outputs
 
-Hard to detect individually
+The system produces three core intelligence artifacts:
 
-Difficult to prioritize for action
+- `alerts_baseline.csv`  
+  → Rule-based delivery alerts
 
-🧩 Solution Architecture
+- `anomaly_scores.csv`  
+  → ML-based anomaly scores
 
-The system is built as a hybrid intelligence pipeline:
-Orders Data
-    │
-    ├── Business Rules Engine
-    │       └── Explicit loss detection (alerts)
-    │
-    ├── Anomaly Detection (Isolation Forest)
-    │       └── Hidden operational anomalies
-    │
-    ├── Risk Scoring Engine
-    │       └── Unified risk score (0–100)
-    │
-    └── Dashboard (Streamlit)
-            └── Decision-ready insights
-🔍 Key Components
-1️⃣ Synthetic Data Generator
+- `risk_scores.csv`  
+  → Final combined delivery risk assessment
 
-Generates realistic food delivery orders
+These outputs are designed to be:
+- Explainable
+- Business-readable
+- Easy to integrate into operational workflows
 
-Injects controlled loss scenarios:
+---
 
-Discount leakage
+## 🗂 Project Structure
 
-High merchant cancellations
+delivery_loss_ai/
+│
+├── dashboard/
+│ └── app.py # Risk visualization dashboard
+│
+├── data/
+│ ├── raw/ # Raw delivery orders
+│ └── processed/ # Generated intelligence outputs
+│
+├── docs/
+│ └── loss_definitions.md # Business loss definitions
+│
+├── notebooks/
+│ └── alerts_analysis.ipynb # Exploratory analysis
+│
+├── src/
+│ ├── data/
+│ │ └── generate_data.py # Data generation & preprocessing
+│ │
+│ ├── models/
+│ │ └── isolation_forest.py
+│ │
+│ ├── loss/
+│ │ └── risk_scoring.py # Risk aggregation logic
+│ │
+│ ├── rules/
+│ │ └── rule_engine.py # Business rule engine
+│ │
+│ └── utils/
+│ └── test_env.py
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
 
-Enables safe testing without real production data
 
-2️⃣ Rule Engine
+---
 
-Detects explicit loss patterns using business logic:
+## ⚙️ Tech Stack
 
-Discounts exceeding acceptable thresholds
+- Python
+- pandas / numpy
+- scikit-learn
+- Isolation Forest
+- Rule-based risk logic
+- Matplotlib / Seaborn
+- Lightweight dashboard (Python)
 
-Late deliveries beyond SLA
+---
 
-Merchants with abnormal cancellation rates
+## ▶️ How to Run
 
-Output:
-
-Structured alerts
-
-Severity levels
-
-Estimated financial loss per alert
-
-3️⃣ Anomaly Detection (Isolation Forest)
-
-Identifies unusual operational behavior without labels
-
-Detects risks not captured by predefined rules
-
-Suitable for tabular, large-scale operational data
-
-4️⃣ Risk Scoring Engine
-
-Combines:
-
-Rule severity
-
-Anomaly detection
-
-Estimated loss magnitude
-
-Into a single Risk Score (0–100) to prioritize intervention.
-
-5️⃣ Dashboard (Streamlit)
-
-Provides a decision-support interface for operations teams:
-
-Key KPIs (alerts, anomalies, estimated loss)
-
-Top high-risk orders
-
-Loss distribution by rule and merchant
-
-📊 Dashboard Purpose (Important)
-
-This is a decision dashboard, not a real-time monitoring UI.
-
-Designed for daily / periodic operational reviews
-
-Supports questions like:
-
-Where are we losing money?
-
-Which merchants should we intervene with first?
-
-Which orders carry the highest operational risk?
-
-The pipeline can be scheduled (e.g., hourly/daily) and extended to near-real-time if needed.
-🚀 How to Run
-1️⃣ Create virtual environment
-python -m venv venv
-venv\Scripts\activate
-2️⃣ Install dependencies
+```bash
 pip install -r requirements.txt
-pip install streamlit
-3️⃣ Generate data
 python src/data/generate_data.py
-4️⃣ Run rule engine
-python src/rules/rule_engine.py
-5️⃣ Run anomaly detection
-python src/models/isolation_forest.py
-6️⃣ Compute risk scores
-python src/loss/risk_scoring.py
-7️⃣ Launch dashboard
-streamlit run dashboard/app.py
-🧠 Design Philosophy
+python dashboard/app.py
 
-Business-first: Define loss before modeling
+🧩 Design Philosophy
 
-Explainable AI: Combine interpretable rules with ML
+Business-first AI (not model-first)
 
-Action-oriented: Focus on prioritization, not prediction accuracy
+Explainability over black-box predictions
 
-Scalable: Pipeline can be extended to real-time or production systems
+Modular architecture (easy to extend)
 
-🏆 Skills Demonstrated
+Production-oriented structure
 
-Business problem formulation
+🔮 Future Extensions
 
-Data engineering & feature design
+Real-time streaming ingestion
 
-Rule-based systems
+Model retraining pipelines
 
-Unsupervised machine learning
+Cost-based loss optimization
 
-Risk modeling
+API exposure for enterprise systems
 
-Dashboard development
-
-End-to-end system thinking
-
-📌 Future Extensions
-
-Real-time ingestion (Kafka / streaming)
-
-Merchant-level risk profiling
-
-Time-series anomaly detection
-
-Explainability (SHAP)
-
-Production deployment (Docker + Cloud)
+Integration with logistics platforms
 
 👤 Author
 
-Motasem Alwedyan
-AI Student | Machine Learning & Operational Intelligence
-Jordan University of Science and Technology (JUST)
-
-🧠 One-Line Summary
-
-An end-to-end AI system that detects, quantifies, and prioritizes operational and revenue losses in a food delivery marketplace.
+Motasem Atoum
+AI Engineer | Applied Machine Learning | Business-Oriented AI Systems
